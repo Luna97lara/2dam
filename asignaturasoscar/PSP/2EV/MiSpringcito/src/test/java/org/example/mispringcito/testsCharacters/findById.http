@@ -1,0 +1,4 @@
+GET http://localhost:8080/characters/2
+Accept: application/json
+
+###

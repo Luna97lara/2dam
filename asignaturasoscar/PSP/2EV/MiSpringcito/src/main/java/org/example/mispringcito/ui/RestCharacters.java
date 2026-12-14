@@ -1,31 +1,74 @@
 package org.example.mispringcito.ui;
 
-import org.example.mispringcito.data.model.Characters;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import jakarta.servlet.http.HttpSession;
+import org.example.mispringcito.data.model.CharacterEntity;
+import org.example.mispringcito.data.repositories.CharactersRepository;
+import org.example.mispringcito.domain.model.Character;
+import org.example.mispringcito.domain.services.CharacterService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
-@RequestMapping("/characterslist")
+@RequestMapping("/characters")
 public class RestCharacters {
 
-    @GetMapping("/{name}/{country}")
-    public Characters getPath(@PathVariable String name, @PathVariable String country) {
-        return new Characters(name, country);
+    private final CharacterService characterService;
+
+    public RestCharacters(CharacterService characterService) {
+        this.characterService = characterService;
     }
 
     @GetMapping
-    public List<Characters> getAll() {
-        return List.of(new Characters("Jin", "Japan"),
-                new Characters("Nina", "Ireland"),
-                new Characters("Hwoarang", "Korea"),
-                new Characters("Xiaoyu", "China"),
-                new Characters("Christie", "Brazil"),
-                new Characters("Leroy", "USA")
-                );
+    public List<CharacterEntity> findAll() {
+        return characterService.findAll();
     }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<CharacterEntity> findById(@PathVariable int id, HttpSession session) {
+        if(characterService.findById(id).isPresent()) {
+            return new ResponseEntity<>(characterService.findById(id).get(), HttpStatus.OK);
+        }
+        return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+    }
+
+    @PostMapping("/addcharacter")
+    @ResponseStatus(HttpStatus.CREATED)
+    public CharacterEntity save(@RequestBody CharacterEntity character, HttpSession session) {
+        return characterService.save(character);
+    }
+
+    @PutMapping("/updatecharacter")
+    @ResponseStatus(HttpStatus.OK)
+    public CharacterEntity update(@RequestBody CharacterEntity character, @RequestParam int id, HttpSession session) {
+        return characterService.update(character).get();
+    }
+
+    @DeleteMapping("/deletecharacter")
+    public void delete(@RequestParam int id, HttpSession session) {
+        characterService.delete(id);
+    }
+
+
+
+    /*
+    public Optional<Character> findById(int id) {
+        return charactersRepository.findById(id);
+    }
+
+    public Character save(Character character) {
+        urn charactersRepository.save(character);
+    }
+
+    public Optional<Character> update(int id, Character character) {
+        return charactersRepository.update(id, character);
+    }
+
+    public boolean delete(int id) {
+        return charactersRepository.delete(id);
+    }
+     */
 }
