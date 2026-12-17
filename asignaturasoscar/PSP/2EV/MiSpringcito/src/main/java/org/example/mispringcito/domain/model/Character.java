@@ -1,7 +1,7 @@
 package org.example.mispringcito.domain.model;
 
 public record Character(
-        int id,
+        Integer id,
         String name,
         String country
 ) { }

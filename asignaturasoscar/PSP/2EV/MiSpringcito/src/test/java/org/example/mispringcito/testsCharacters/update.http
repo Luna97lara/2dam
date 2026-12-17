@@ -2,7 +2,7 @@ PUT http://localhost:8080/characters/updatecharacter?id=1
 Content-Type: application/json
 
 {
-  "id": 1,
+  "id": 6,
   "name": "Heihachi",
   "country": "Japan"
 }

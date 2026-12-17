@@ -1,38 +1,51 @@
 package org.example.mispringcito.domain.services;
 
+import org.example.mispringcito.data.mappers.CharacterMapper;
 import org.example.mispringcito.data.model.CharacterEntity;
 import org.example.mispringcito.data.repositories.CharacterRepository;
-import org.example.mispringcito.data.repositories.CharactersRepository;
 import org.example.mispringcito.domain.model.Character;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.UUID;
 
 @Service
 public class CharacterService {
 
     private final CharacterRepository charactersRepository;
 
-    public CharacterService(CharacterRepository charactersRepository) {
+    private final CharacterMapper characterMapper;
+
+
+    public CharacterService(CharacterRepository charactersRepository, CharacterMapper characterMapper) {
         this.charactersRepository = charactersRepository;
+        this.characterMapper = characterMapper;
     }
 
-    public List<CharacterEntity> findAll() {
-        return charactersRepository.findAll();
+    public List<Character> findAll() {
+        return characterMapper.toModelList(charactersRepository.findAll());
     }
 
-    public Optional<CharacterEntity> findById(int id) {
-        return charactersRepository.findById(id);
+    public Optional<Character> findById(int id) {
+        return charactersRepository.findById(id)
+                .map(characterMapper::toModel);
     }
 
-    public CharacterEntity save(CharacterEntity character) {
-        return charactersRepository.save(character);
+    public Character save(Character character) {
+        CharacterEntity entity = characterMapper.toEntity(character);
+        CharacterEntity saved = charactersRepository.save(entity);
+        return characterMapper.toModel(saved);
     }
 
-    public Optional<CharacterEntity> update(CharacterEntity character) {
-        return Optional.of(charactersRepository.save(character));
+    public Optional<Character> update(int id, Character character) {
+        return charactersRepository.findById(id)
+                .map(existing -> {
+                    existing.setName(character.name());
+                    existing.setCountry(character.country());
+
+                    CharacterEntity updated = charactersRepository.save(existing);
+                    return characterMapper.toModel(updated);
+                });
     }
 
     public void delete(int id) {
