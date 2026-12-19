@@ -1,7 +1,7 @@
 package org.example.mispringcito.data.mappers;
 
 import org.example.mispringcito.data.model.CharacterEntity;
-import org.example.mispringcito.domain.model.Character;
+import org.example.mispringcito.domain.model.TekkenCharacter;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
@@ -12,10 +12,10 @@ import java.util.Optional;
 public interface CharacterMapper {
 
 
-    Character toModel(CharacterEntity entity);
+    TekkenCharacter toModel(CharacterEntity entity);
 
-    CharacterEntity toEntity(Character character);
+    CharacterEntity toEntity(TekkenCharacter character);
 
-    List<Character> toModelList(List<CharacterEntity> entities);
+    List<TekkenCharacter> toModelList(List<CharacterEntity> entities);
 }
 

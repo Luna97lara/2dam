@@ -1,0 +1,40 @@
+package org.example.mispringcito.domain.services;
+
+import jakarta.servlet.http.HttpSession;
+import org.example.mispringcito.data.mappers.UserMapper;
+import org.example.mispringcito.data.model.UserEntity;
+import org.example.mispringcito.data.repositories.UserRepository;
+import org.example.mispringcito.domain.model.User;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+
+import java.util.Optional;
+
+@Service
+public class UserService {
+
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final UserMapper userMapper;
+
+    public  UserService(UserRepository userRepository, PasswordEncoder passwordEncoder, UserMapper userMapper) {
+        this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
+        this.userMapper = userMapper;
+    }
+
+    public Optional<User> login(String username, String password, HttpSession session) {
+        Optional<UserEntity> entity = userRepository.findByUsername(username);
+
+        if (entity.isPresent()&&passwordEncoder.matches(password,entity.get().getPassword())) {
+            session.setAttribute("usuario", entity);
+            return Optional.ofNullable(userMapper.toModel(entity.get()));
+        }
+        return Optional.empty();
+    }
+
+
+
+
+
+}

@@ -1,7 +1,7 @@
 package org.example.mispringcito.ui.controllers;
 
 import jakarta.servlet.http.HttpSession;
-import org.example.mispringcito.domain.model.Character;
+import org.example.mispringcito.domain.model.TekkenCharacter;
 import org.example.mispringcito.domain.services.CharacterService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -20,12 +20,12 @@ public class RestCharacters {
     }
 
     @GetMapping
-    public List<Character> findAll() {
+    public List<TekkenCharacter> findAll() {
         return characterService.findAll();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Character> findById(@PathVariable int id, HttpSession session) {
+    public ResponseEntity<TekkenCharacter> findById(@PathVariable int id, HttpSession session) {
         if(characterService.findById(id).isPresent()) {
             return new ResponseEntity<>(characterService.findById(id).get(), HttpStatus.OK);
         }
@@ -34,13 +34,13 @@ public class RestCharacters {
 
     @PostMapping("/addcharacter")
     @ResponseStatus(HttpStatus.CREATED)
-    public Character save(@RequestBody Character character, HttpSession session) {
+    public TekkenCharacter save(@RequestBody TekkenCharacter character, HttpSession session) {
         return characterService.save(character);
     }
 
     @PutMapping("/updatecharacter")
     @ResponseStatus(HttpStatus.OK)
-    public ResponseEntity<Character> update(@RequestParam int id, @RequestBody Character character, HttpSession session) {
+    public ResponseEntity<TekkenCharacter> update(@RequestParam int id, @RequestBody TekkenCharacter character, HttpSession session) {
         return characterService.update(id, character)
                 .map(updated -> new ResponseEntity<>(
                         updated, HttpStatus.OK))
