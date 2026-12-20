@@ -33,6 +33,22 @@ public class UserService {
         return Optional.empty();
     }
 
+    public boolean existsByName(String name) {
+        return userRepository.existsByName(name);
+    }
+
+    public Optional<User> findByActivateCode(String code) {
+        Optional<UserEntity> entity = userRepository.findByActivateCode(code);
+        return entity.map(userMapper::toModel);
+    }
+
+    public User save(User user) {
+        UserEntity userEntity = userMapper.toEntity(user);
+        UserEntity savedUser = userRepository.save(userEntity);
+        return userMapper.toModel(savedUser);
+    }
+
+
 
 
 
