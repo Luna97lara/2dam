@@ -27,7 +27,7 @@ public class UserService {
         Optional<UserEntity> entity = userRepository.findByUsername(username);
 
         if (entity.isPresent()&&passwordEncoder.matches(password,entity.get().getPassword())) {
-            session.setAttribute("usuario", entity);
+            session.setAttribute("user", entity);
             return Optional.ofNullable(userMapper.toModel(entity.get()));
         }
         return Optional.empty();
@@ -48,6 +48,9 @@ public class UserService {
         return userMapper.toModel(savedUser);
     }
 
+    public boolean isAuthenticated(HttpSession session) {
+        return session.getAttribute("user") != null;
+    }
 
 
 

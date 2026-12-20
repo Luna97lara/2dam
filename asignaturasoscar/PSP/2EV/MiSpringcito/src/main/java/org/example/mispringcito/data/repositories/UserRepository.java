@@ -15,4 +15,7 @@ public interface UserRepository extends JpaRepository<UserEntity, Long> {
     boolean existsByName(String name);
 
     Optional<UserEntity> findByActivateCode(String code);
+
+
+
 }

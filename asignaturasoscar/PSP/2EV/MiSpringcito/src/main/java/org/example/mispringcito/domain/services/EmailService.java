@@ -26,7 +26,7 @@ public class EmailService {
         MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
         helper.setTo(recipient);
         helper.setSubject("Account Activation");
-        helper.setText(buildActivationMessage(username, activationCode));
+        helper.setText(buildActivationMessage(username, activationCode), true);
         mailSender.send(message);
         } catch (MessagingException e) {
             log.error("Error sending activation email to {}", recipient, e);
@@ -132,7 +132,7 @@ public class EmailService {
                             <p style="text-align: center;">O simplemente haz clic en el botón de abajo:</p>
                             
                             <div style="text-align: center;">
-                                <a href="http://localhost:8080/auth/activar?codigo=%s" class="button">
+                                <a href="http://localhost:8080/auth/activate?code=%s" class="button">
                                     ✅ Activar Mi Cuenta
                                 </a>
                             </div>
