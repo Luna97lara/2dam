@@ -6,8 +6,8 @@ import org.example.mispringcito.domain.model.User;
 import org.example.mispringcito.domain.services.EmailService;
 import org.example.mispringcito.domain.services.UserService;
 import org.example.mispringcito.ui.dto.LoginDTO;
-import org.example.mispringcito.ui.dto.RegisterDTO;
-import org.hibernate.mapping.UnionSubclass;
+
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
