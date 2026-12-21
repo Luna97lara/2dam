@@ -1,0 +1,21 @@
+POST http://localhost:8080/casas/addcasa
+Content-Type: application/json
+
+{
+  "id": "8",
+  "nombre": "pp",
+  "descripcion": "xcv ",
+  "usuarioId": "1",
+  "usuario": "oscar",
+  "direccion": {
+    "id": "",
+    "calle": "",
+    "numero": "",
+    "ciudad": "",
+    "provincia": "",
+    "codigoPostal": "",
+    "pais": ""
+  }
+}
+
+###

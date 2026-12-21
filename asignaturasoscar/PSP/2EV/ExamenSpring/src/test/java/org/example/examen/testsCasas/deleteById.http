@@ -1,0 +1,4 @@
+DELETE http://localhost:8080/casas/deletecasa?id=1
+Accept: application/json
+
+###

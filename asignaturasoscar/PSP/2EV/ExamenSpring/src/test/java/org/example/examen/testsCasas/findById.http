@@ -1,0 +1,4 @@
+GET http://localhost:8080/casas/1
+Accept: application/json
+
+###

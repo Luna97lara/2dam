@@ -1,0 +1,11 @@
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+"nombre": "luna",
+  "username": "luna",
+  "password": "1234",
+  "email": "lunalm@educa.madrid.org"
+}
+
+###
