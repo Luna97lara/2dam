@@ -49,6 +49,8 @@ android {
 
 dependencies {
     implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.compose.adaptive)
+    implementation(libs.androidx.compose.material3.window.size.class1)
 
     implementation(libs.androidx.material3)
     // Material Icons
